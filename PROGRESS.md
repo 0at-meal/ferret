@@ -7,9 +7,9 @@ Dates are `YYYY-MM-DD`. Numbers here must be copied from `docs/EXPERIMENTS.md`.
 
 ## Current state
 
-- **Current stage:** 0
-- **Next task:** S1-00
-- **Last updated:** 2026-12-11 by S0-02
+- **Current stage:** 1
+- **Next task:** S1-01
+- **Last updated:** 2026-12-11 by S1-00
 
 ## Headline numbers (copied from EXPERIMENTS.md; empty until measured)
 
@@ -36,8 +36,8 @@ Dates are `YYYY-MM-DD`. Numbers here must be copied from `docs/EXPERIMENTS.md`.
 |---|---|---|---|
 | S0-00 | done | 2026-12-11 | origin = https://github.com/0at-meal/ferret.git (ls-remote OK); FERRET_DATA/FERRET_CACHE/HF_HOME/UV_CACHE_DIR on D:\ferret-data; D: 32 GB free; git user set; H0.4 optional, skipped |
 | S0-01 | done | 2026-12-11 | scaffold installs; 1 passed; ruff clean; imports ok; tokenizers repinned 0.22.2 (OD-10) |
-| S0-02 | done | 2026-12-11 | 17 passed (16 guard characterisation + smoke); ci.yml on windows/ubuntu/macos; CI run result recorded below |
-| S1-00 | todo | | |
+| S0-02 | done | 2026-12-11 | 17 passed (16 guard characterisation + smoke); ci.yml windows/ubuntu/macos; CI run 48841643845 green on all 3 |
+| S1-00 | done | 2026-12-11 | no human actions; CI green (run 48841643845, success) |
 | S1-01 | todo | | |
 | S1-02 | todo | | |
 | S1-03 | todo | | |
