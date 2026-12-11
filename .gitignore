@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+.spike/
+results/reproduce/
+results/**/predictions.jsonl
+results/**/log.txt
+.claude/settings.local.json

@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ferret-loc"
+version = "0.1.0"
+description = "CPU-only, no-LLM line-level code localization for coding agents, served over MCP."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = "MIT"
+authors = [{ name = "Ferret contributors" }]
+dependencies = [
+  "mcp==1.30.0",
+  "pydantic==2.14.3",
+  "tree-sitter==0.26.1",
+  "tree-sitter-python==0.25.0",
+  "bm25s==0.3.16",
+  "numpy==2.4.6",
+  "networkx==3.6.1",
+  "onnxruntime==1.32.0",
+  "tokenizers==0.22.2",
+  "huggingface-hub==0.36.2",
+]
+
+[project.scripts]
+ferret-loc = "ferret_loc.cli:main"
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "pytest-timeout==2.4.0", "ruff==0.17.5"]
+eval = ["pyarrow==26.0.1", "unidiff==1.0.1"]
+bench = ["torch==2.9.1", "sentence-transformers==5.7.0", "transformers==4.57.6", "einops==0.8.2"]
+
+[tool.uv]
+default-groups = ["dev", "eval"]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ferret_loc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "eval/tests"]
+pythonpath = ["."]
+markers = ["integration: slow or networked test; run with -m integration"]
+addopts = "-m \"not integration\""
+timeout = 60
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".spike", "results"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]

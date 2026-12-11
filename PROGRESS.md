@@ -1,0 +1,99 @@
+# PROGRESS.md — single source of truth for "where are we"
+
+Update rules: the agent updates this file at the end of every task (status, date,
+one-line result) in the same commit as the task. Status values: `todo`, `in-progress`,
+`waiting-human`, `blocked`, `done`, `skipped` (only when a task file says so).
+Dates are `YYYY-MM-DD`. Numbers here must be copied from `docs/EXPERIMENTS.md`.
+
+## Current state
+
+- **Current stage:** 0
+- **Next task:** S0-02
+- **Last updated:** 2026-12-11 by S0-01
+
+## Headline numbers (copied from EXPERIMENTS.md; empty until measured)
+
+| system | split | line_recall@100 | file_acc@5 | func_acc@10 | EXP id |
+|---|---|---|---|---|---|
+| B1 BM25 | dev | | | | |
+| B1 BM25 | test | | | | |
+| Ferret (best dev config) | dev | | | | |
+| Ferret final | test | | | | |
+
+## Kill-criteria log
+
+| id | checked in | result | decision |
+|---|---|---|---|
+| K1 | S1-11 | | |
+| K2 | S4-04 | | |
+| K3 | S3-06, S4-04 | | |
+| K4 | S6-04 | | |
+| K5 | always | | |
+
+## Task log
+
+| task | status | date | result (one line) |
+|---|---|---|---|
+| S0-00 | done | 2026-12-11 | origin = https://github.com/0at-meal/ferret.git (ls-remote OK); FERRET_DATA/FERRET_CACHE/HF_HOME/UV_CACHE_DIR on D:\ferret-data; D: 32 GB free; git user set; H0.4 optional, skipped |
+| S0-01 | done | 2026-12-11 | scaffold installs; 1 passed; ruff clean; imports ok; tokenizers repinned 0.22.2 (OD-10) |
+| S0-02 | todo | | |
+| S1-00 | todo | | |
+| S1-01 | todo | | |
+| S1-02 | todo | | |
+| S1-03 | todo | | |
+| S1-04 | todo | | |
+| S1-05 | todo | | |
+| S1-06 | todo | | |
+| S1-07 | todo | | |
+| S1-08 | todo | | |
+| S1-09 | todo | | |
+| S1-10 | todo | | |
+| S1-11 | todo | | |
+| S1-12 | todo | | |
+| S2-00 | todo | | |
+| S2-01 | todo | | |
+| S2-02 | todo | | |
+| S2-03 | todo | | |
+| S2-04 | todo | | |
+| S2-05 | todo | | |
+| S2-06 | todo | | |
+| S2-07 | todo | | |
+| S3-00 | todo | | |
+| S3-01 | todo | | |
+| S3-02 | todo | | |
+| S3-03 | todo | | |
+| S3-04 | todo | | |
+| S3-05 | todo | | |
+| S3-06 | todo | | |
+| S4-00 | todo | | |
+| S4-01 | todo | | |
+| S4-02 | todo | | |
+| S4-03 | todo | | |
+| S4-04 | todo | | |
+| S5-00 | todo | | |
+| S5-01 | todo | | |
+| S5-02 | todo | | |
+| S6-00 | todo | | |
+| S6-01 | todo | | |
+| S6-02 | todo | | |
+| S6-03 | todo | | |
+| S6-04 | todo | | |
+| S6-05 | todo | | |
+| S7-00 | todo | | |
+| S7-01 | todo | | |
+| S7-02 | todo | | |
+| S7-03 | todo | | |
+| S7-04 | todo | | |
+| S7-05 | todo | | |
+
+## Measurements requested by docs (`[MEASURE:<task>]`)
+
+| what | task | value | where logged |
+|---|---|---|---|
+| bare clone sizes (GB, per repo + total) | S1-02 | | |
+| σ_d (Ferret − B*, line_recall@100, dev) | S4-04 | | |
+| gte-modernbert ONNX CPU throughput, 4 combos (units/s) | S4-01 | | |
+
+## Blockers
+
+(none)
