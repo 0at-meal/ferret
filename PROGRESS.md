@@ -8,8 +8,8 @@ Dates are `YYYY-MM-DD`. Numbers here must be copied from `docs/EXPERIMENTS.md`.
 ## Current state
 
 - **Current stage:** 1
-- **Next task:** S1-01
-- **Last updated:** 2026-12-11 by S1-00
+- **Next task:** S1-02
+- **Last updated:** 2026-12-11 by S1-01
 
 ## Headline numbers (copied from EXPERIMENTS.md; empty until measured)
 
@@ -38,7 +38,7 @@ Dates are `YYYY-MM-DD`. Numbers here must be copied from `docs/EXPERIMENTS.md`.
 | S0-01 | done | 2026-12-11 | scaffold installs; 1 passed; ruff clean; imports ok; tokenizers repinned 0.22.2 (OD-10) |
 | S0-02 | done | 2026-12-11 | 17 passed (16 guard characterisation + smoke); ci.yml windows/ubuntu/macos; CI run 48841643845 green on all 3 |
 | S1-00 | done | 2026-12-11 | no human actions; CI green (run 48841643845, success) |
-| S1-01 | todo | | |
+| S1-01 | done | 2026-12-11 | dev 225 / test 500 / dev25 25 (first=pvlib__pvlib-python-1072), sha256 OK; 6 unit + 1 integration passed; dev25 list matches EVAL §1 |
 | S1-02 | todo | | |
 | S1-03 | todo | | |
 | S1-04 | todo | | |
