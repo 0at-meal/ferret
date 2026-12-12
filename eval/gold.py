@@ -2,9 +2,16 @@
 
 from __future__ import annotations
 
+import json
+from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 
 from unidiff import PatchSet
+
+from eval.funcmap import innermost_id, insert_function_id, scope_table
+
+DATA_DIR = Path(__file__).resolve().parent / "data"
 
 
 @dataclass(frozen=True)
@@ -77,3 +84,108 @@ def group_lines(g: RawGroup, n_lines: int) -> tuple[int, ...]:
     p = g.insert_after
     assert p is not None
     return tuple(x for x in (p, p + 1) if 1 <= x <= n_lines)
+
+
+@dataclass(frozen=True)
+class Group:
+    path: str
+    kind: str
+    lines: tuple[int, ...]
+
+
+@dataclass(frozen=True)
+class Gold:
+    instance_id: str
+    repo: str
+    base_commit: str
+    files: tuple[str, ...]
+    lines: dict[str, tuple[int, ...]]
+    groups: tuple[Group, ...]
+    functions: tuple[str, ...]
+    excluded_files: tuple[str, ...]
+
+
+def derive_gold(
+    instance_id: str,
+    repo: str,
+    base_commit: str,
+    patch: str,
+    get_source: Callable[[str], bytes | None],
+) -> Gold:
+    """Complete gold record (EVAL §3 G1–G9); get_source returns base-commit bytes per path."""
+    pg = patch_groups(patch)
+    sources: dict[str, bytes] = {}
+    tables: dict[str, list] = {}
+    groups: list[Group] = []
+    lines: dict[str, set[int]] = {}
+    functions: set[str] = set()
+    for g in pg.groups:
+        if g.path not in sources:
+            sources[g.path] = get_source(g.path) or b""
+            tables[g.path] = scope_table(g.path, sources[g.path])
+        n = len(read_lines(sources[g.path]))
+        glines = group_lines(g, n)
+        groups.append(Group(g.path, g.kind, glines))
+        if glines:
+            lines.setdefault(g.path, set()).update(glines)
+        table = tables[g.path]
+        if g.kind == "modify":
+            functions.update(innermost_id(table, g.path, ln) for ln in glines)
+        else:
+            assert g.insert_after is not None
+            functions.add(insert_function_id(table, g.path, g.insert_after))
+    return Gold(
+        instance_id=instance_id,
+        repo=repo,
+        base_commit=base_commit,
+        files=pg.files,
+        lines={p: tuple(sorted(v)) for p, v in sorted(lines.items())},
+        groups=tuple(groups),
+        functions=tuple(sorted(functions)),
+        excluded_files=pg.excluded_files,
+    )
+
+
+def gold_to_json(g: Gold) -> str:
+    obj = {
+        "instance_id": g.instance_id,
+        "repo": g.repo,
+        "base_commit": g.base_commit,
+        "files": list(g.files),
+        "lines": {p: list(v) for p, v in g.lines.items()},
+        "groups": [{"path": x.path, "kind": x.kind, "lines": list(x.lines)} for x in g.groups],
+        "functions": list(g.functions),
+        "excluded_files": list(g.excluded_files),
+    }
+    return json.dumps(obj, sort_keys=True)
+
+
+def gold_from_json(s: str) -> Gold:
+    obj = json.loads(s)
+    return Gold(
+        instance_id=obj["instance_id"],
+        repo=obj["repo"],
+        base_commit=obj["base_commit"],
+        files=tuple(obj["files"]),
+        lines={p: tuple(v) for p, v in obj["lines"].items()},
+        groups=tuple(Group(x["path"], x["kind"], tuple(x["lines"])) for x in obj["groups"]),
+        functions=tuple(obj["functions"]),
+        excluded_files=tuple(obj["excluded_files"]),
+    )
+
+
+def load_gold(split: str) -> dict[str, Gold]:
+    """Gold by instance id from eval/data ("dev25" = gold_dev filtered by splits.json)."""
+    if split == "dev25":
+        dev = load_gold("dev")
+        ids = json.loads((DATA_DIR / "splits.json").read_text(encoding="utf-8"))["dev25"]
+        return {i: dev[i] for i in ids}
+    if split not in ("test", "dev"):
+        raise ValueError(f"unknown split {split!r}")
+    out: dict[str, Gold] = {}
+    with open(DATA_DIR / f"gold_{split}.jsonl", encoding="utf-8") as fh:
+        for line in fh:
+            if line.strip():
+                g = gold_from_json(line)
+                out[g.instance_id] = g
+    return out
