@@ -8,14 +8,14 @@ Dates are `YYYY-MM-DD`. Numbers here must be copied from `docs/EXPERIMENTS.md`.
 ## Current state
 
 - **Current stage:** 1
-- **Next task:** S1-10
-- **Last updated:** 2026-12-12 by S1-09
+- **Next task:** S1-11
+- **Last updated:** 2026-12-12 by S1-10
 
 ## Headline numbers (copied from EXPERIMENTS.md; empty until measured)
 
 | system | split | line_recall@100 | file_acc@5 | func_acc@10 | EXP id |
 |---|---|---|---|---|---|
-| B1 BM25 | dev | | | | |
+| B1 BM25 | dev | 17.93 | 35.43 | 15.70 | EXP-003 |
 | B1 BM25 | test | | | | |
 | Ferret (best dev config) | dev | | | | |
 | Ferret final | test | | | | |
@@ -47,7 +47,7 @@ Dates are `YYYY-MM-DD`. Numbers here must be copied from `docs/EXPERIMENTS.md`.
 | S1-07 | done | 2026-12-12 | 8 passed; dev25 oracle smoke: line_recall@200 100.00 (n 25), status_counts {ok: 25} (results/dev25/oracle__d1d9483131ef__20261212T010003) |
 | S1-08 | done | 2026-12-12 | 5 passed; bootstrap_ci/paired/load_per_instance, report (oracle dev25 row) and compare CLI |
 | S1-09 | done | 2026-12-12 | 5 passed; dev25 x2 status_counts {ok: 25} each, deterministic: OK (smoke, no EXP entry) |
-| S1-10 | todo | | |
+| S1-10 | done | 2026-12-12 | 2 passed; REPORT.md has bm25_function row; dev: oracle LR@200 99.29 (EXP-001), random LR@100 0.00 (EXP-002, 1 timeout), B1 LR@100 17.93 ok 225 (EXP-003); fixed git-archive pipe drain in eval/repos.py |
 | S1-11 | todo | | |
 | S1-12 | todo | | |
 | S2-00 | todo | | |

@@ -67,3 +67,78 @@ Rules (enforced by review, see CLAUDE.md):
 - **Verdict:** n/a
 - **Decision:** disk is not a constraint (D: had 32 GB free at S0-00). Not numbered EXP-nnn: tasks S1-10…S3-05 fix EXP-001…EXP-018 to specific runs (OD-12).
 ---
+
+---
+### EXP-001: oracle on dev (scorer check)
+- **Date:** 2026-12-12
+- **Task:** S1-10
+- **Hypothesis:** oracle reaches ~100 at budget 200 → scorer is correct
+- **Split:** dev
+- **System / config:** `oracle` with `bench/configs/oracle_dev.toml` at git commit `ee53a8b` (run.json); the run was resumed with `--resume` after the `eval/repos.py` pipe-drain fix of S1-10 (committed with S1-10); systems and scorer unchanged
+- **Command:** `uv run python -m eval.run --split dev --system oracle --config bench/configs/oracle_dev.toml` (then `--resume results/dev/oracle__d1d9483131ef__20261212T044448`)
+- **run_id:** `oracle__d1d9483131ef__20261212T044448`
+- **Results** (copy from `results/dev/oracle__d1d9483131ef__20261212T044448/summary.json`; CIs from `uv run python -m eval.report`):
+
+  | metric | value | 95% CI |
+  |---|---|---|
+  | line_recall@100 (primary) | 98.00 | [96.50, 99.25] |
+  | line_recall@200 | 99.29 | [98.53, 99.86] |
+  | func_recall@10 | 94.14 | [91.96, 96.15] |
+  | file_recall@5 | 98.36 | [96.99, 99.45] |
+  | file_acc@5 | 95.96 | [93.27, 98.21] |
+  | p50 index_s / query_s (seconds) | 0.0 / 0.0001 | - |
+
+- **Compared with:** n/a (sanity system). status_counts {"ok": 225}; n = 223 for every metric (the 2 empty-gold instances only add files).
+- **Verdict:** confirmed
+- **Decision:** scorer accepted: all 6 instances with line_recall@200 < 1.0 have > 200 gold lines (pvlib-1033: 238, pvlib-1666: 280, pvlib-823: 210, pyvista-3675: 263, sqlfluff-3700: 259, sqlfluff-5170: 527). Oracle disambiguates 3 duplicate dev problem statements via the snapshot name (OD-13).
+---
+
+---
+### EXP-002: random 10-line windows on dev (floor)
+- **Date:** 2026-12-12
+- **Task:** S1-10
+- **Hypothesis:** random is near 0 → metric is not trivially gamed
+- **Split:** dev
+- **System / config:** `random_lines` (default config, seed 0) at git commit `ee53a8b` (run.json); the run was resumed with `--resume` after the `eval/repos.py` pipe-drain fix of S1-10 (committed with S1-10); systems and scorer unchanged
+- **Command:** `uv run python -m eval.run --split dev --system random_lines` (then `--resume results/dev/random_lines__default__20261212T044529`)
+- **run_id:** `random_lines__default__20261212T044529`
+- **Results** (copy from `results/dev/random_lines__default__20261212T044529/summary.json`; CIs from `uv run python -m eval.report`):
+
+  | metric | value | 95% CI |
+  |---|---|---|
+  | line_recall@100 (primary) | 0.00 | [0.00, 0.00] |
+  | line_recall@200 | 0.37 | [0.02, 1.02] |
+  | func_recall@10 | 0.26 | [0.02, 0.58] |
+  | file_recall@5 | 3.52 | [1.68, 5.71] |
+  | file_acc@5 | 1.79 | [0.45, 3.59] |
+  | p50 index_s / query_s (seconds) | 0.8242 / 0.0001 | - |
+
+- **Compared with:** n/a (sanity system). status_counts {"ok": 224, "timeout": 1}: `pydicom__pydicom-1458` had index_s 939.79 s (a one-off machine stall during an idle period of the session; every other instance ≤ 2.55 s, and B1 indexed the same snapshot in 4.57 s). Scored 0 per EVAL §5.3, not dropped.
+- **Verdict:** confirmed
+- **Decision:** metric is not trivially gamed (line_recall@100 = 0.00 ≤ 2.00).
+---
+
+---
+### EXP-003: B1 BM25 function baseline on dev
+- **Date:** 2026-12-12
+- **Task:** S1-10
+- **Hypothesis:** BM25 baseline level (B1 floor that Ferret must beat on dev)
+- **Split:** dev
+- **System / config:** `bm25_function` (default config) at git commit `ee53a8b` (run.json); the run was resumed with `--resume` after the `eval/repos.py` pipe-drain fix of S1-10 (committed with S1-10); systems and scorer unchanged
+- **Command:** `uv run python -m eval.run --split dev --system bm25_function` (then `--resume results/dev/bm25_function__default__20261212T044536`)
+- **run_id:** `bm25_function__default__20261212T044536`
+- **Results** (copy from `results/dev/bm25_function__default__20261212T044536/summary.json`; CIs from `uv run python -m eval.report`):
+
+  | metric | value | 95% CI |
+  |---|---|---|
+  | line_recall@100 (primary) | 17.93 | [13.80, 22.38] |
+  | line_recall@200 | 24.52 | [19.87, 29.37] |
+  | func_recall@10 | 24.17 | [19.61, 28.97] |
+  | file_recall@5 | 46.46 | [40.80, 52.06] |
+  | file_acc@5 | 35.43 | [29.15, 41.70] |
+  | p50 index_s / query_s (seconds) | 1.8745 / 0.0025 | - |
+
+- **Compared with:** EXP-002 (random) — Δ primary = +17.93 (95% CI 13.80, 22.38), σ_d = 0.325, n = 223 from `eval.compare`. status_counts {"ok": 225}.
+- **Verdict:** confirmed (B1 level measured: line_recall@100 = 17.93 on dev)
+- **Decision:** B1 is the dev baseline for Stage 2+ comparisons; B1 test slot next (S1-11, K1 check).
+---

@@ -1,0 +1,23 @@
+{
+  "command": "D:\\ferret\\eval\\run.py --split dev --system bm25_function --resume results/dev/bm25_function__default__20261212T044536",
+  "config": {},
+  "git_commit": "ee53a8bea036bf1cc251454282ba7c197d55c7be",
+  "machine": {
+    "cpu_count": 12,
+    "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD"
+  },
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.1 (tags/v3.11.1:a7a450f, Dec  6 2022, 19:58:39) [MSC v.1934 64 bit (AMD64)]",
+  "resumed": true,
+  "utc_end": "2026-12-12T05:36:38Z",
+  "utc_start": "2026-12-12T05:19:00Z",
+  "versions": {
+    "bm25s": "0.3.16",
+    "ferret-loc": "0.1.0",
+    "mcp": "1.30.0",
+    "numpy": "2.4.6",
+    "pyarrow": "26.0.1",
+    "tree-sitter": "0.26.1",
+    "unidiff": "1.0.1"
+  }
+}

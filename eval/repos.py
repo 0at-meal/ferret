@@ -132,6 +132,10 @@ def materialize(bare: Path, commit: str, dest: Path) -> list[str]:
         try:
             assert proc.stdout is not None
             skipped = extract_tar(proc.stdout, dest)
+            # tarfile stops at the end-of-archive marker; drain git's trailing record
+            # padding so git does not die on a closed pipe (non-zero exit, empty stderr).
+            while proc.stdout.read(1 << 20):
+                pass
         except BaseException:
             proc.kill()
             proc.wait()

@@ -1,0 +1,64 @@
+{
+  "config_id": "default",
+  "index_s_p50": 0.8242,
+  "index_s_p95": 1.7253,
+  "metrics": {
+    "all_groups@100": {
+      "mean": 0.0,
+      "n": 223
+    },
+    "file_acc@1": {
+      "mean": 0.9,
+      "n": 223
+    },
+    "file_acc@3": {
+      "mean": 1.35,
+      "n": 223
+    },
+    "file_acc@5": {
+      "mean": 1.79,
+      "n": 223
+    },
+    "file_recall@5": {
+      "mean": 3.52,
+      "n": 223
+    },
+    "func_acc@10": {
+      "mean": 0.0,
+      "n": 223
+    },
+    "func_acc@5": {
+      "mean": 0.0,
+      "n": 223
+    },
+    "func_recall@10": {
+      "mean": 0.26,
+      "n": 223
+    },
+    "line_precision@100": {
+      "mean": 0.0,
+      "n": 223
+    },
+    "line_recall@100": {
+      "mean": 0.0,
+      "n": 223
+    },
+    "line_recall@200": {
+      "mean": 0.37,
+      "n": 223
+    },
+    "line_recall@50": {
+      "mean": 0.0,
+      "n": 223
+    }
+  },
+  "n": 225,
+  "query_s_p50": 0.0001,
+  "query_s_p95": 0.0002,
+  "split": "dev",
+  "status_counts": {
+    "ok": 224,
+    "timeout": 1
+  },
+  "system": "random_lines"
+}

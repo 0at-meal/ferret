@@ -1,0 +1,25 @@
+{
+  "command": "D:\\ferret\\eval\\run.py --split dev --system oracle --config bench/configs/oracle_dev.toml --resume results/dev/oracle__d1d9483131ef__20261212T044448",
+  "config": {
+    "split": "dev"
+  },
+  "git_commit": "ee53a8bea036bf1cc251454282ba7c197d55c7be",
+  "machine": {
+    "cpu_count": 12,
+    "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD"
+  },
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.1 (tags/v3.11.1:a7a450f, Dec  6 2022, 19:58:39) [MSC v.1934 64 bit (AMD64)]",
+  "resumed": true,
+  "utc_end": "2026-12-12T04:53:08Z",
+  "utc_start": "2026-12-12T04:46:33Z",
+  "versions": {
+    "bm25s": "0.3.16",
+    "ferret-loc": "0.1.0",
+    "mcp": "1.30.0",
+    "numpy": "2.4.6",
+    "pyarrow": "26.0.1",
+    "tree-sitter": "0.26.1",
+    "unidiff": "1.0.1"
+  }
+}

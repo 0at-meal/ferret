@@ -1,0 +1,63 @@
+{
+  "config_id": "d1d9483131ef",
+  "index_s_p50": 0.0,
+  "index_s_p95": 0.0,
+  "metrics": {
+    "all_groups@100": {
+      "mean": 95.07,
+      "n": 223
+    },
+    "file_acc@1": {
+      "mean": 55.16,
+      "n": 223
+    },
+    "file_acc@3": {
+      "mean": 87.44,
+      "n": 223
+    },
+    "file_acc@5": {
+      "mean": 95.96,
+      "n": 223
+    },
+    "file_recall@5": {
+      "mean": 98.36,
+      "n": 223
+    },
+    "func_acc@10": {
+      "mean": 84.3,
+      "n": 223
+    },
+    "func_acc@5": {
+      "mean": 68.61,
+      "n": 223
+    },
+    "func_recall@10": {
+      "mean": 94.14,
+      "n": 223
+    },
+    "line_precision@100": {
+      "mean": 100.0,
+      "n": 223
+    },
+    "line_recall@100": {
+      "mean": 98.0,
+      "n": 223
+    },
+    "line_recall@200": {
+      "mean": 99.29,
+      "n": 223
+    },
+    "line_recall@50": {
+      "mean": 93.61,
+      "n": 223
+    }
+  },
+  "n": 225,
+  "query_s_p50": 0.0001,
+  "query_s_p95": 0.0001,
+  "split": "dev",
+  "status_counts": {
+    "ok": 225
+  },
+  "system": "oracle"
+}

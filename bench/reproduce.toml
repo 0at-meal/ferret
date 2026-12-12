@@ -1,0 +1,4 @@
+# Systems run by `python -m eval.reproduce`, in order. config = path or "".
+[[system]]
+name = "bm25_function"
+config = ""
