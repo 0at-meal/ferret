@@ -142,3 +142,28 @@ Rules (enforced by review, see CLAUDE.md):
 - **Verdict:** confirmed (B1 level measured: line_recall@100 = 17.93 on dev)
 - **Decision:** B1 is the dev baseline for Stage 2+ comparisons; B1 test slot next (S1-11, K1 check).
 ---
+
+---
+### EXP-004: TEST: B1 slot — B1 BM25 function baseline on test
+- **Date:** 2026-12-12
+- **Task:** S1-11
+- **Hypothesis:** BM25 baseline level on SWE-bench Verified (B1 test number for H1) and K1 check (≥ 495/500 instances scored, ≤ 5 non-ok)
+- **Split:** TEST (ledger line 1)
+- **System / config:** `bm25_function` (default config, config_id `default`) at git commit `e33308e` (run.json)
+- **Command:** `uv run python -m eval.run --split test --system bm25_function` (single run, not resumed)
+- **run_id:** `bm25_function__default__20261212T054018`
+- **Results** (copy from `results/test/bm25_function__default__20261212T054018/summary.json`; CIs from `uv run python -m eval.report`):
+
+  | metric | value | 95% CI |
+  |---|---|---|
+  | line_recall@100 (primary) | 20.79 | [17.51, 24.22] |
+  | line_recall@200 | 28.86 | [25.14, 32.57] |
+  | func_recall@10 | 27.41 | [23.77, 31.01] |
+  | file_recall@5 | 48.26 | [43.92, 52.46] |
+  | file_acc@5 | 45.40 | [41.00, 49.80] |
+  | p50 index_s / query_s (seconds) | 19.1761 / 0.0265 | - |
+
+- **Compared with:** n/a (first test number; no paired comparison until S7-01). status_counts {"ok": 500}; n = 500 for every metric; func_acc@10 = 23.20 [19.60, 26.80].
+- **Verdict:** confirmed (B1 test level measured: line_recall@100 = 20.79)
+- **Decision:** K1 not triggered (n = 500 ≥ 495, ok = 500, 0 non-ok ≤ 5). B1's test ledger slot is consumed (ledger line 1). Stage 1 complete; eval freeze (S1-12) next, after the human's "approve freeze".
+---

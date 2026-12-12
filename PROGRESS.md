@@ -8,15 +8,15 @@ Dates are `YYYY-MM-DD`. Numbers here must be copied from `docs/EXPERIMENTS.md`.
 ## Current state
 
 - **Current stage:** 1
-- **Next task:** S1-11
-- **Last updated:** 2026-12-12 by S1-10
+- **Next task:** S1-12 (needs human "approve freeze")
+- **Last updated:** 2026-12-12 by S1-11
 
 ## Headline numbers (copied from EXPERIMENTS.md; empty until measured)
 
 | system | split | line_recall@100 | file_acc@5 | func_acc@10 | EXP id |
 |---|---|---|---|---|---|
 | B1 BM25 | dev | 17.93 | 35.43 | 15.70 | EXP-003 |
-| B1 BM25 | test | | | | |
+| B1 BM25 | test | 20.79 | 45.40 | 23.20 | EXP-004 |
 | Ferret (best dev config) | dev | | | | |
 | Ferret final | test | | | | |
 
@@ -24,7 +24,7 @@ Dates are `YYYY-MM-DD`. Numbers here must be copied from `docs/EXPERIMENTS.md`.
 
 | id | checked in | result | decision |
 |---|---|---|---|
-| K1 | S1-11 | | |
+| K1 | S1-11 | n=500, ok=500 (0 non-ok) | not triggered |
 | K2 | S4-04 | | |
 | K3 | S3-06, S4-04 | | |
 | K4 | S6-04 | | |
@@ -48,7 +48,7 @@ Dates are `YYYY-MM-DD`. Numbers here must be copied from `docs/EXPERIMENTS.md`.
 | S1-08 | done | 2026-12-12 | 5 passed; bootstrap_ci/paired/load_per_instance, report (oracle dev25 row) and compare CLI |
 | S1-09 | done | 2026-12-12 | 5 passed; dev25 x2 status_counts {ok: 25} each, deterministic: OK (smoke, no EXP entry) |
 | S1-10 | done | 2026-12-12 | 2 passed; REPORT.md has bm25_function row; dev: oracle LR@200 99.29 (EXP-001), random LR@100 0.00 (EXP-002, 1 timeout), B1 LR@100 17.93 ok 225 (EXP-003); fixed git-archive pipe drain in eval/repos.py |
-| S1-11 | todo | | |
+| S1-11 | done | 2026-12-12 | test B1 ok 500/500, ledger 1 line; LR@100 20.79 [17.51, 24.22], file_acc@5 45.40, func_acc@10 23.20 (EXP-004); K1 not triggered |
 | S1-12 | todo | | |
 | S2-00 | todo | | |
 | S2-01 | todo | | |
