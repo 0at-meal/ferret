@@ -45,3 +45,25 @@ Rules (enforced by review, see CLAUDE.md):
 ## Log
 
 <!-- First real entries: EXP-001 oracle dev, EXP-002 random dev, EXP-003 B1 dev (S1-10); EXP-004 B1 test (S1-11). -->
+
+---
+### MEAS-S1-02: bare clone sizes (measurement, no metric)
+- **Date:** 2026-12-12
+- **Task:** S1-02
+- **Hypothesis:** n/a (measurement for `[MEASURE:S1-02]` in docs/EVAL.md §2 and §9)
+- **Split:** n/a (repos of `test` and `dev`)
+- **System / config:** none
+- **Command:** `uv run python -m eval.repos --split test --clone-all` and `uv run python -m eval.repos --split dev --clone-all`
+- **run_id:** n/a (stdout of the two commands; MB = 2^20 bytes, GB = 2^30 bytes, sum of file sizes under each bare dir)
+- **Results:**
+
+  | split | repo sizes (MB) | total |
+  |---|---|---|
+  | test | astropy/astropy 196, django/django 280, matplotlib/matplotlib 494, mwaskom/seaborn 54, pallets/flask 13, psf/requests 14, pydata/xarray 58, pylint-dev/pylint 45, pytest-dev/pytest 45, scikit-learn/scikit-learn 193, sphinx-doc/sphinx 112, sympy/sympy 209 | 1.67 GB |
+  | dev | marshmallow-code/marshmallow 8, pvlib/pvlib-python 117, pydicom/pydicom 164, pylint-dev/astroid 19, pyvista/pyvista 374, sqlfluff/sqlfluff 61 | 0.73 GB |
+  | all | 18 repos | 2.40 GB |
+
+- **Compared with:** n/a
+- **Verdict:** n/a
+- **Decision:** disk is not a constraint (D: had 32 GB free at S0-00). Not numbered EXP-nnn: tasks S1-10…S3-05 fix EXP-001…EXP-018 to specific runs (OD-12).
+---

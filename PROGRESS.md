@@ -8,8 +8,8 @@ Dates are `YYYY-MM-DD`. Numbers here must be copied from `docs/EXPERIMENTS.md`.
 ## Current state
 
 - **Current stage:** 1
-- **Next task:** S1-02
-- **Last updated:** 2026-12-11 by S1-01
+- **Next task:** S1-03
+- **Last updated:** 2026-12-12 by S1-02
 
 ## Headline numbers (copied from EXPERIMENTS.md; empty until measured)
 
@@ -39,7 +39,7 @@ Dates are `YYYY-MM-DD`. Numbers here must be copied from `docs/EXPERIMENTS.md`.
 | S0-02 | done | 2026-12-11 | 17 passed (16 guard characterisation + smoke); ci.yml windows/ubuntu/macos; CI run 48841643845 green on all 3 |
 | S1-00 | done | 2026-12-11 | no human actions; CI green (run 48841643845, success) |
 | S1-01 | done | 2026-12-11 | dev 225 / test 500 / dev25 25 (first=pvlib__pvlib-python-1072), sha256 OK; 6 unit + 1 integration passed; dev25 list matches EVAL §1 |
-| S1-02 | todo | | |
+| S1-02 | done | 2026-12-12 | 7 passed; pvlib__pvlib-python-1072: 246 files, 0 skipped; 18 bare clones = 2.40 GB (test 1.67, dev 0.73), MEAS-S1-02 |
 | S1-03 | todo | | |
 | S1-04 | todo | | |
 | S1-05 | todo | | |
@@ -90,7 +90,7 @@ Dates are `YYYY-MM-DD`. Numbers here must be copied from `docs/EXPERIMENTS.md`.
 
 | what | task | value | where logged |
 |---|---|---|---|
-| bare clone sizes (GB, per repo + total) | S1-02 | | |
+| bare clone sizes (GB, per repo + total) | S1-02 | test 1.67 GB (MB: astropy 196, django 280, matplotlib 494, seaborn 54, flask 13, requests 14, xarray 58, pylint 45, pytest 45, scikit-learn 193, sphinx 112, sympy 209); dev 0.73 GB (MB: marshmallow 8, pvlib-python 117, pydicom 164, astroid 19, pyvista 374, sqlfluff 61); total 2.40 GB | EXPERIMENTS.md MEAS-S1-02 |
 | σ_d (Ferret − B*, line_recall@100, dev) | S4-04 | | |
 | gte-modernbert ONNX CPU throughput, 4 combos (units/s) | S4-01 | | |
 
