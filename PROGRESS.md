@@ -8,8 +8,8 @@ Dates are `YYYY-MM-DD`. Numbers here must be copied from `docs/EXPERIMENTS.md`.
 ## Current state
 
 - **Current stage:** 1
-- **Next task:** S1-07
-- **Last updated:** 2026-12-12 by S1-06
+- **Next task:** S1-08
+- **Last updated:** 2026-12-12 by S1-07
 
 ## Headline numbers (copied from EXPERIMENTS.md; empty until measured)
 
@@ -44,7 +44,7 @@ Dates are `YYYY-MM-DD`. Numbers here must be copied from `docs/EXPERIMENTS.md`.
 | S1-04 | done | 2026-12-12 | 7+1 passed; test: 500/622 files/1599 groups (1081 modify, 518 insert)/2195 removed/0 empty; dev: 225/479/2327 (1740, 587)/5226/2 empty; exact EVAL §3 match |
 | S1-05 | done | 2026-12-12 | 8 passed; cover/ranked_files/instance_metrics/aggregate per EVAL §4.1-4.4 |
 | S1-06 | done | 2026-12-12 | 5 passed; System protocol + load_system, registry {oracle, random_lines}; oracle resolves 3 duplicate dev queries via snapshot name (OD-13) |
-| S1-07 | todo | | |
+| S1-07 | done | 2026-12-12 | 8 passed; dev25 oracle smoke: line_recall@200 100.00 (n 25), status_counts {ok: 25} (results/dev25/oracle__d1d9483131ef__20261212T010003) |
 | S1-08 | todo | | |
 | S1-09 | todo | | |
 | S1-10 | todo | | |
