@@ -1,0 +1,63 @@
+{
+  "config_id": "default",
+  "index_s_p50": 1.9165,
+  "index_s_p95": 4.0692,
+  "metrics": {
+    "all_groups@100": {
+      "mean": 16.0,
+      "n": 25
+    },
+    "file_acc@1": {
+      "mean": 20.0,
+      "n": 25
+    },
+    "file_acc@3": {
+      "mean": 40.0,
+      "n": 25
+    },
+    "file_acc@5": {
+      "mean": 52.0,
+      "n": 25
+    },
+    "file_recall@5": {
+      "mean": 63.33,
+      "n": 25
+    },
+    "func_acc@10": {
+      "mean": 24.0,
+      "n": 25
+    },
+    "func_acc@5": {
+      "mean": 20.0,
+      "n": 25
+    },
+    "func_recall@10": {
+      "mean": 34.31,
+      "n": 25
+    },
+    "line_precision@100": {
+      "mean": 4.52,
+      "n": 25
+    },
+    "line_recall@100": {
+      "mean": 23.93,
+      "n": 25
+    },
+    "line_recall@200": {
+      "mean": 33.92,
+      "n": 25
+    },
+    "line_recall@50": {
+      "mean": 12.08,
+      "n": 25
+    }
+  },
+  "n": 25,
+  "query_s_p50": 0.0026,
+  "query_s_p95": 0.0046,
+  "split": "dev25",
+  "status_counts": {
+    "ok": 25
+  },
+  "system": "bm25_function"
+}
