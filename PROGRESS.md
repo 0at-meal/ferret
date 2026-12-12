@@ -8,8 +8,8 @@ Dates are `YYYY-MM-DD`. Numbers here must be copied from `docs/EXPERIMENTS.md`.
 ## Current state
 
 - **Current stage:** 1
-- **Next task:** S1-03
-- **Last updated:** 2026-12-12 by S1-02
+- **Next task:** S1-04
+- **Last updated:** 2026-12-12 by S1-03
 
 ## Headline numbers (copied from EXPERIMENTS.md; empty until measured)
 
@@ -40,7 +40,7 @@ Dates are `YYYY-MM-DD`. Numbers here must be copied from `docs/EXPERIMENTS.md`.
 | S1-00 | done | 2026-12-11 | no human actions; CI green (run 48841643845, success) |
 | S1-01 | done | 2026-12-11 | dev 225 / test 500 / dev25 25 (first=pvlib__pvlib-python-1072), sha256 OK; 6 unit + 1 integration passed; dev25 list matches EVAL §1 |
 | S1-02 | done | 2026-12-12 | 7 passed; pvlib__pvlib-python-1072: 246 files, 0 skipped; 18 bare clones = 2.40 GB (test 1.67, dev 0.73), MEAS-S1-02 |
-| S1-03 | todo | | |
+| S1-03 | done | 2026-12-12 | 8 passed; patch_groups/group_lines implement G1-G7 |
 | S1-04 | todo | | |
 | S1-05 | todo | | |
 | S1-06 | todo | | |
